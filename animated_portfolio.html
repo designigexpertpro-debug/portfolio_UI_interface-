@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Animated Portfolio — Afaq Umar</title>
+  <meta name="description" content="Responsive animated portfolio with green, white and dark-blueberry theme. HTML / CSS / JS single file." />
+  <style>
+    /* Color system */
+    :root{
+      --green: #22C55E; /* vibrant green */
+      --green-600: #16a34a;
+      --blueberry: #0b1b3a; /* dark blueberry */
+      --blueberry-700: #09122a;
+      --muted: #94a3b8;
+      --glass: rgba(255,255,255,0.06);
+      --card-bg: rgba(255,255,255,0.02);
+      --radius: 12px;
+      --fw-regular: 400;
+      --fw-strong: 700;
+    }
+
+    /* reset & base */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--blueberry) 0%, #071428 100%);
+      color: #E6EDF3;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding-bottom:60px;
+    }
+
+    .container{width:90%;max-width:1200px;margin:0 auto}
+
+    /* NAV */
+    header{position:sticky;top:12px;z-index:40}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--green),#10b981);display:flex;align-items:center;justify-content:center;color:var(--blueberry);font-weight:800}
+    .brand h1{font-size:16px;letter-spacing:0.6px}
+
+    nav ul{display:flex;gap:18px;list-style:none}
+    nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px;font-weight:600}
+    nav a:hover,nav a.active{color:#ffffff;background:linear-gradient(90deg, rgba(255,255,255,0.03), transparent)}
+
+    /* mobile */
+    .burger{display:none;background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:8px}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:48px 0}
+    .hero .left{max-width:680px}
+    .eyebrow{display:inline-block;padding:6px 10px;background:linear-gradient(90deg,var(--green),#7ef3b6);border-radius:999px;color:var(--blueberry);font-weight:700;margin-bottom:18px}
+    h2{font-size:36px;margin-bottom:12px}
+    p.lead{color:var(--muted);margin-bottom:20px}
+
+    .cta{display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:linear-gradient(90deg,var(--green),#10b981);color:var(--blueberry)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff}
+
+    /* hero illustration */
+    .visual{position:relative;height:320px;border-radius:18px;background:linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));backdrop-filter: blur(4px);display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .blob{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(60px);transform:translateY(-80px);opacity:0.9;background:radial-gradient(circle at 30% 30%, rgba(34,197,94,0.9), rgba(16,185,129,0.6) 35%, rgba(11,27,58,0.0) 60%);animation:float 8s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(-10px) translateX(0)}50%{transform:translateY(8px) translateX(8px)}100%{transform:translateY(-10px) translateX(0)}}
+
+    .card-stack{position:relative;width:320px;height:220px}
+    .card{position:absolute;width:260px;height:160px;border-radius:14px;padding:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow: 0 6px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(6px);transform-origin:center;transition:transform .35s cubic-bezier(.2,.9,.2,1)}
+    .card:nth-child(1){left:10px;top:20px;transform:rotate(-6deg)}
+    .card:nth-child(2){left:30px;top:0;transform:rotate(4deg)}
+    .card:nth-child(3){left:60px;top:40px;transform:rotate(-2deg)}
+    .card:hover{transform:translateY(-10px) scale(1.02) rotate(0)}
+
+    /* SECTION STYLES */
+    section{padding:48px 0}
+    .section-title{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+    .section-title h3{font-size:20px}
+    .muted{color:var(--muted)}
+
+    /* PROJECT GRID */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .project{background:var(--card-bg);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);transition:transform .35s,box-shadow .35s}
+    .project:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+    .project img{width:100%;border-radius:8px;margin-bottom:12px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;font-weight:600;color:var(--muted);font-size:13px}
+
+    /* ABOUT */
+    .about-grid{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:center}
+    .profile-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;text-align:center}
+    .avatar{width:120px;height:120px;border-radius:20px;margin:0 auto 12px;background:linear-gradient(135deg,var(--green),#7ef3b6);display:flex;align-items:center;justify-content:center;font-size:36px;color:var(--blueberry);font-weight:800}
+
+    /* CONTACT */
+    form{display:grid;gap:10px}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{min-height:120px}
+
+    footer{text-align:center;padding:24px 0;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .visual{height:260px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      nav ul{display:none}
+      .burger{display:block}
+    }
+    @media (max-width:560px){
+      h2{font-size:28px}
+      .grid{grid-template-columns:1fr}
+      .about-grid{grid-template-columns:1fr}
+      .hero{padding:24px 0}
+    }
+
+    /* reveal animation */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.show{opacity:1;transform:none}
+
+    /* subtle cursor-follow dot */
+    .cursor-dot{position:fixed;pointer-events:none;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);z-index:9999;background:var(--green);mix-blend-mode:screen;opacity:0.9}
+  </style>
+</head>
+<body>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <header class="container">
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">AU</div>
+        <div>
+          <h1>Afaq Umar</h1>
+          <div class="muted" style="font-size:12px">Designer • Developer</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <button class="burger" id="burger">Menu</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div class="left">
+        <span class="eyebrow">Crafting digital experiences</span>
+        <h2 class="reveal">I build clean, animated interfaces that convert.</h2>
+        <p class="lead reveal">Front-end developer &amp; graphic designer focusing on modern UI, motion, and performance. I blend thoughtful animation with accessible interactions to shape memorable product moments.</p>
+        <div class="cta reveal">
+          <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Work with me</button>
+          <a class="btn btn-ghost" href="#projects">See projects</a>
+        </div>
+      </div>
+
+      <div class="visual reveal">
+        <div class="blob" aria-hidden="true"></div>
+        <div class="card-stack">
+          <div class="card" style="background:linear-gradient(180deg, rgba(34,197,94,0.12), rgba(16,185,129,0.06));">
+            <strong>UI Concept</strong>
+            <p class="muted" style="font-size:13px;margin-top:8px">Animated landing with microinteractions</p>
+          </div>
+          <div class="card" style="left:30px;top:0;background:linear-gradient(180deg, rgba(11,27,58,0.12), rgba(11,27,58,0.04));">
+            <strong>Dashboard</strong>
+            <p class="muted" style="font-size:13px;margin-top:8px">Data visualizations and responsive layouts</p>
+          </div>
+          <div class="card" style="left:60px;top:40px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));">
+            <strong>Branding</strong>
+            <p class="muted" style="font-size:13px;margin-top:8px">Logos, identity, and mockups</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-title">
+        <h3>Selected Projects</h3>
+        <div class="muted" style="margin-left:auto">A snapshot of recent work</div>
+      </div>
+
+      <div class="grid">
+        <!-- Project 1 -->
+        <article class="project reveal">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450'><rect width='100%' height='100%' fill='%230b1b3a'/><text x='50%' y='50%' fill='%23ffffff' font-size='28' font-family='Arial' dominant-baseline='middle' text-anchor='middle'>Project A</text></svg>" alt="project thumbnail">
+          <h4>Interactive Landing</h4>
+          <p class="muted">Conversion-focused landing with motion and A/B-ready sections.</p>
+          <div class="tags" style="margin-top:12px"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Animation</span></div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project reveal">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450'><rect width='100%' height='100%' fill='%230b1b3a'/><text x='50%' y='50%' fill='%23ffffff' font-size='28' font-family='Arial' dominant-baseline='middle' text-anchor='middle'>Project B</text></svg>" alt="project thumbnail">
+          <h4>Dashboard System</h4>
+          <p class="muted">Responsive admin with charts and performance optimizations.</p>
+          <div class="tags" style="margin-top:12px"><span class="tag">React</span><span class="tag">D3</span><span class="tag">UX</span></div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project reveal">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450'><rect width='100%' height='100%' fill='%230b1b3a'/><text x='50%' y='50%' fill='%23ffffff' font-size='28' font-family='Arial' dominant-baseline='middle' text-anchor='middle'>Project C</text></svg>" alt="project thumbnail">
+          <h4>Brand Identity</h4>
+          <p class="muted">Logo system and brand guidelines tuned for scale.</p>
+          <div class="tags" style="margin-top:12px"><span class="tag">Branding</span><span class="tag">Illustration</span></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-title"><h3>About me</h3><div class="muted" style="margin-left:auto">5+ years designing usable interfaces</div></div>
+      <div class="about-grid">
+        <div>
+          <p class="reveal">I help teams and founders ship polished products — from strategy and UX to visual execution and front-end delivery. I focus on motion that clarifies, not distracts. Accessibility and performance are first-class constraints in my process.</p>
+          <ul style="margin-top:12px;list-style:disc;margin-left:20px;color:var(--muted)">
+            <li>Design systems & component libraries</li>
+            <li>Branding, identity, and art direction</li>
+            <li>Front-end implementation and performance tuning</li>
+          </ul>
+        </div>
+
+        <aside class="profile-card reveal">
+          <div class="avatar">AU</div>
+          <strong style="display:block">Afaq Umar</strong>
+          <div class="muted" style="font-size:13px;margin-top:6px;">Freelance Graphic & Front-end Designer</div>
+          <div style="margin-top:12px">
+            <a href="#contact" class="btn btn-primary" style="font-size:14px">Hire me</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-title"><h3>Contact</h3><div class="muted" style="margin-left:auto">Let's build something useful</div></div>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px">
+        <div>
+          <form onsubmit="event.preventDefault();alert('Message sent — demo only')">
+            <input type="text" placeholder="Your name" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Tell me about your project" required></textarea>
+            <button class="btn btn-primary" type="submit">Send message</button>
+          </form>
+        </div>
+        <div class="profile-card">
+          <strong>Details</strong>
+          <p class="muted" style="margin-top:8px">Email: <a href="mailto:hello@example.com" style="color:var(--green)">hello@example.com</a></p>
+          <p class="muted">Location: Karachi, Pakistan</p>
+          <div style="margin-top:12px;display:flex;gap:8px;justify-content:center">
+            <a class="btn btn-ghost" href="#">Dribbble</a>
+            <a class="btn btn-ghost" href="#">Behance</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="muted">© <span id="year"></span> Afaq Umar — Built with attention to motion & performance.</div>
+    </div>
+  </footer>
+
+  <script>
+    // small utilities: mobile menu, reveal on scroll, active menu, cursor dot
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const burger = document.getElementById('burger');
+    burger && burger.addEventListener('click', ()=>{
+      const ul = document.querySelector('nav ul');
+      if(ul.style.display==='flex') ul.style.display='none'; else ul.style.display='flex';
+      ul.style.flexDirection='column'; ul.style.background='rgba(11,27,58,0.6)'; ul.style.padding='10px'; ul.style.position='absolute'; ul.style.right='12px'; ul.style.top='68px'; ul.style.borderRadius='12px';
+    });
+
+    // reveal
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('show');
+      })
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // active nav
+    const links = document.querySelectorAll('.nav-link');
+    const sections = Array.from(links).map(l=>document.querySelector(l.getAttribute('href')));
+    window.addEventListener('scroll', ()=>{
+      const y = window.scrollY + 140;
+      sections.forEach((s,i)=>{
+        if(!s) return;
+        const top = s.offsetTop; const bottom = top + s.offsetHeight;
+        links[i].classList.toggle('active', y>=top && y<bottom);
+      })
+    });
+
+    // cursor dot
+    const cursor = document.getElementById('cursorDot');
+    window.addEventListener('mousemove', e=>{
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    // small parallax tilt on project hover
+    document.querySelectorAll('.project').forEach(card=>{
+      card.addEventListener('mousemove', (e)=>{
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(800px) rotateX(${ -y * 6 }deg) rotateY(${ x * 8 }deg) translateY(-6px)`;
+      });
+      card.addEventListener('mouseleave', ()=>{card.style.transform='translateY(0)';});
+    });
+
+    // smooth internal link navigation
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href');
+        if(id.length>1){e.preventDefault();document.querySelector(id).scrollIntoView({behavior:'smooth'});} 
+      })
+    });
+  </script>
+</body>
+</html>
